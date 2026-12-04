@@ -254,6 +254,164 @@
   }
 
   /* ---------------------------------------------------------------
+     4b) Posts do Instagram: carrossel contínuo em loop.
+         Corre sozinho, pausa no hover, aceita arrastar (mouse ou dedo,
+         com inércia) e ganha um leve impulso quando a página é rolada.
+         Move via transform para ficar suave em subpixel.
+  --------------------------------------------------------------- */
+  const viewport = document.querySelector("[data-posts]");
+  const track = viewport?.querySelector(".posts");
+  if (viewport && track && !reduceMotion.matches) {
+    const originals = [...track.children];
+
+    // Duplica a sequência uma vez para o loop não ter emenda
+    originals.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.removeAttribute("data-reveal");
+      clone.classList.add("is-in");
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+      track.appendChild(clone);
+    });
+    viewport.setAttribute("data-loop", "");
+
+    let loopWidth = 0;
+    const measure = () => {
+      loopWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+
+    const speed = () => (window.innerWidth >= 900 ? 44 : 36); // px/s
+    let position = 0;
+    let boost = 0; // impulso vindo do scroll da página
+    let inertia = 0; // velocidade herdada ao soltar um arrasto (px/s)
+    let hovering = false;
+    let holdUntil = 0; // depois de um toque, espera um respiro antes de voltar a correr
+    let focused = false;
+    let visible = false;
+    let drag = null;
+    let dragged = false;
+    let last = performance.now();
+
+    const wrap = () => {
+      if (!loopWidth) return;
+      position = ((position % loopWidth) + loopWidth) % loopWidth;
+    };
+    const render = () => {
+      wrap();
+      track.style.transform = `translate3d(${-position}px, 0, 0)`;
+    };
+
+    const frame = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (visible && !drag) {
+        if (Math.abs(inertia) > 4) {
+          position += inertia * dt;
+          inertia *= Math.pow(0.02, dt); // desacelera de forma natural
+          render();
+        } else if (!hovering && !focused && now > holdUntil) {
+          position += (speed() + boost) * dt;
+          render();
+        }
+      }
+      boost *= Math.pow(0.02, dt);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+
+    // Rolar a página dá um impulso que se dissipa sozinho
+    let lastPageY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const dy = Math.abs(window.scrollY - lastPageY);
+        lastPageY = window.scrollY;
+        if (visible) boost = Math.min(boost + dy * 3, 480);
+      },
+      { passive: true }
+    );
+
+    // Arrastar (mouse e toque). Na vertical o dedo continua rolando a página.
+    viewport.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: position, lastX: e.clientX, lastT: e.timeStamp, v: 0, active: false };
+      dragged = false;
+      inertia = 0;
+    });
+    viewport.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        drag.active = true;
+        dragged = true;
+        viewport.setPointerCapture(e.pointerId);
+        viewport.setAttribute("data-dragging", "");
+      }
+      const dtMs = Math.max(e.timeStamp - drag.lastT, 1);
+      drag.v = 0.8 * ((drag.lastX - e.clientX) / dtMs) * 1000 + 0.2 * drag.v;
+      drag.lastX = e.clientX;
+      drag.lastT = e.timeStamp;
+      position = drag.start - dx;
+      render();
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.active) inertia = Math.max(Math.min(drag.v, 2000), -2000);
+      if (e.pointerType !== "mouse") holdUntil = performance.now() + 1800;
+      drag = null;
+      viewport.removeAttribute("data-dragging");
+    };
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+
+    // Se arrastou, o clique não abre o post
+    viewport.addEventListener(
+      "click",
+      (e) => {
+        if (dragged) {
+          e.preventDefault();
+          dragged = false;
+        }
+      },
+      true
+    );
+    viewport.addEventListener("dragstart", (e) => e.preventDefault());
+
+    // Hover com mouse pausa para a pessoa olhar o post
+    viewport.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") hovering = true;
+    });
+    viewport.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") hovering = false;
+    });
+
+    // Teclado: ao focar um post, para e traz o post para a vista
+    viewport.addEventListener("focusin", (e) => {
+      focused = true;
+      const item = e.target.closest(".post");
+      viewport.scrollLeft = 0;
+      if (item) {
+        position = item.offsetLeft - parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+        render();
+      }
+    });
+    viewport.addEventListener("focusout", () => (focused = false));
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        last = performance.now();
+      }).observe(viewport);
+    } else {
+      visible = true;
+    }
+  }
+
+  /* ---------------------------------------------------------------
      5) Clique numa área de atuação já preenche o assunto do formulário
   --------------------------------------------------------------- */
   const areaSelect = document.getElementById("area");
