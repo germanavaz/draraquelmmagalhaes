@@ -254,88 +254,143 @@
   }
 
   /* ---------------------------------------------------------------
-     4b) Posts do Instagram: carrossel contínuo em loop.
-         Corre sozinho, pausa no hover, aceita arrastar (mouse ou dedo,
-         com inércia) e ganha um leve impulso quando a página é rolada.
-         Move via transform para ficar suave em subpixel.
+     4b) Posts do Instagram
+         Mobile: carrossel contínuo em loop — corre sozinho, aceita arrastar
+         (com inércia), dá um respiro após o toque e ganha impulso com o scroll.
+         Desktop: grade de 4 colunas em que cada coluna desliza numa velocidade
+         diferente conforme a página rola (parallax suavizado).
+         Tudo via transform, para ficar liso em subpixel.
   --------------------------------------------------------------- */
   const viewport = document.querySelector("[data-posts]");
   const track = viewport?.querySelector(".posts");
   if (viewport && track && !reduceMotion.matches) {
+    const desktop = window.matchMedia("(min-width: 900px)");
     const originals = [...track.children];
+    const links = originals.map((item) => item.querySelector("a"));
 
-    // Duplica a sequência uma vez para o loop não ter emenda
-    originals.forEach((item) => {
-      const clone = item.cloneNode(true);
-      clone.removeAttribute("data-reveal");
-      clone.classList.add("is-in");
-      clone.setAttribute("aria-hidden", "true");
-      clone.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
-      track.appendChild(clone);
-    });
-    viewport.setAttribute("data-loop", "");
-
-    let loopWidth = 0;
-    const measure = () => {
-      loopWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
-    };
-    measure();
-    window.addEventListener("resize", measure);
-
-    const speed = () => (window.innerWidth >= 900 ? 44 : 36); // px/s
-    let position = 0;
-    let boost = 0; // impulso vindo do scroll da página
-    let inertia = 0; // velocidade herdada ao soltar um arrasto (px/s)
-    let hovering = false;
-    let holdUntil = 0; // depois de um toque, espera um respiro antes de voltar a correr
-    let focused = false;
+    let mode = null; // "loop" | "parallax"
     let visible = false;
-    let drag = null;
-    let dragged = false;
     let last = performance.now();
 
-    const wrap = () => {
-      if (!loopWidth) return;
-      position = ((position % loopWidth) + loopWidth) % loopWidth;
+    /* ---- Carrossel (mobile) ---- */
+    let loopWidth = 0;
+    let position = 0;
+    let boost = 0;
+    let inertia = 0;
+    let holdUntil = 0;
+    let focused = false;
+    let drag = null;
+    let dragged = false;
+
+    const measure = () => {
+      if (mode !== "loop") return;
+      loopWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     };
     const render = () => {
-      wrap();
+      if (loopWidth) position = ((position % loopWidth) + loopWidth) % loopWidth;
       track.style.transform = `translate3d(${-position}px, 0, 0)`;
     };
+
+    const startLoop = () => {
+      originals.forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.removeAttribute("data-reveal");
+        clone.classList.add("is-in");
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("data-clone", "");
+        clone.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+        track.appendChild(clone);
+      });
+      viewport.setAttribute("data-loop", "");
+      mode = "loop";
+      position = 0;
+      measure();
+    };
+    const stopLoop = () => {
+      track.querySelectorAll("[data-clone]").forEach((clone) => clone.remove());
+      viewport.removeAttribute("data-loop");
+      viewport.removeAttribute("data-dragging");
+      track.style.transform = "";
+      drag = null;
+      inertia = 0;
+    };
+
+    /* ---- Parallax (desktop) ---- */
+    const FACTORS = [-0.45, 0.75, -0.25, 1]; // velocidade relativa de cada coluna
+    const AMPLITUDE = 90; // deslocamento máximo, em px
+    let current = FACTORS.map(() => 0);
+
+    const startParallax = () => {
+      track.setAttribute("data-parallax", "");
+      mode = "parallax";
+      current = FACTORS.map(() => 0);
+    };
+    const stopParallax = () => {
+      track.removeAttribute("data-parallax");
+      links.forEach((a) => (a.style.transform = ""));
+    };
+
+    const applyMode = () => {
+      if (mode === "loop") stopLoop();
+      if (mode === "parallax") stopParallax();
+      if (desktop.matches) startParallax();
+      else startLoop();
+    };
+    applyMode();
+    desktop.addEventListener("change", applyMode);
+    window.addEventListener("resize", measure);
 
     const frame = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      if (visible && !drag) {
+
+      if (visible && mode === "loop" && !drag) {
         if (Math.abs(inertia) > 4) {
           position += inertia * dt;
           inertia *= Math.pow(0.02, dt); // desacelera de forma natural
           render();
-        } else if (!hovering && !focused && now > holdUntil) {
-          position += (speed() + boost) * dt;
+        } else if (!focused && now > holdUntil) {
+          position += (36 + boost) * dt;
           render();
         }
       }
+
+      if (visible && mode === "parallax") {
+        // -1 quando a grade entra por baixo, +1 quando sai por cima
+        const rect = track.getBoundingClientRect();
+        const progress = Math.max(
+          -1,
+          Math.min(1, (window.innerHeight / 2 - (rect.top + rect.height / 2)) / window.innerHeight)
+        );
+        const ease = 1 - Math.pow(0.0005, dt); // suavização independente do frame rate
+        links.forEach((a, i) => {
+          const col = i % 4;
+          const target = -progress * AMPLITUDE * FACTORS[col];
+          current[col] += (target - current[col]) * (i < 4 ? ease : 0);
+          a.style.transform = `translate3d(0, ${current[col].toFixed(2)}px, 0)`;
+        });
+      }
+
       boost *= Math.pow(0.02, dt);
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
 
-    // Rolar a página dá um impulso que se dissipa sozinho
+    // Rolar a página dá impulso ao carrossel, que se dissipa sozinho
     let lastPageY = window.scrollY;
     window.addEventListener(
       "scroll",
       () => {
         const dy = Math.abs(window.scrollY - lastPageY);
         lastPageY = window.scrollY;
-        if (visible) boost = Math.min(boost + dy * 3, 480);
+        if (visible && mode === "loop") boost = Math.min(boost + dy * 3, 480);
       },
       { passive: true }
     );
 
-    // Arrastar (mouse e toque). Na vertical o dedo continua rolando a página.
+    // Arrastar no carrossel. Na vertical, o dedo continua rolando a página.
     viewport.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (mode !== "loop" || (e.pointerType === "mouse" && e.button !== 0)) return;
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: position, lastX: e.clientX, lastT: e.timeStamp, v: 0, active: false };
       dragged = false;
       inertia = 0;
@@ -361,14 +416,14 @@
     const endDrag = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       if (drag.active) inertia = Math.max(Math.min(drag.v, 2000), -2000);
-      if (e.pointerType !== "mouse") holdUntil = performance.now() + 1800;
+      holdUntil = performance.now() + 1800;
       drag = null;
       viewport.removeAttribute("data-dragging");
     };
     viewport.addEventListener("pointerup", endDrag);
     viewport.addEventListener("pointercancel", endDrag);
 
-    // Se arrastou, o clique não abre o post
+    // Se arrastou, o toque não abre o post
     viewport.addEventListener(
       "click",
       (e) => {
@@ -379,33 +434,31 @@
       },
       true
     );
-    viewport.addEventListener("dragstart", (e) => e.preventDefault());
-
-    // Hover com mouse pausa para a pessoa olhar o post
-    viewport.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") hovering = true;
-    });
-    viewport.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse") hovering = false;
+    viewport.addEventListener("dragstart", (e) => {
+      if (mode === "loop") e.preventDefault();
     });
 
-    // Teclado: ao focar um post, para e traz o post para a vista
+    // Teclado: ao focar um post no carrossel, para e traz o post para a vista
     viewport.addEventListener("focusin", (e) => {
+      if (mode !== "loop") return;
       focused = true;
       const item = e.target.closest(".post");
       viewport.scrollLeft = 0;
       if (item) {
-        position = item.offsetLeft - parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5;
+        position = item.offsetLeft - 24;
         render();
       }
     });
     viewport.addEventListener("focusout", () => (focused = false));
 
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        last = performance.now();
-      }).observe(viewport);
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          last = performance.now();
+        },
+        { rootMargin: "100px 0px" }
+      ).observe(viewport);
     } else {
       visible = true;
     }

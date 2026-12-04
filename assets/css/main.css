@@ -1345,10 +1345,10 @@ p {
   transform: scale(0.98);
 }
 
-/* Carrossel contínuo de posts (mobile e desktop).
-   Com JS: a faixa corre sozinha em loop (transform, sem degraus), pausa no hover,
-   aceita arrastar com mouse ou dedo (com inércia) e ganha impulso com o scroll da página.
-   Sem JS ou com movimento reduzido: faixa rolável com snap. */
+/* Posts do Instagram
+   Mobile: carrossel contínuo em loop (JS), com cards alinhados.
+   Desktop: grade editorial de 4 colunas desencontradas, com colunas que deslizam
+   em velocidades diferentes conforme o scroll (parallax leve, via JS). */
 .posts-viewport {
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -1362,23 +1362,16 @@ p {
   display: none;
 }
 .posts {
-  --card: min(70vw, 300px);
-  --offset: clamp(28px, 5vw, 72px);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: var(--card);
-  align-items: start;
-  gap: clamp(14px, 1.6vw, 24px);
+  grid-auto-columns: min(70vw, 300px);
+  gap: 14px;
   width: max-content;
   margin: 0;
-  padding: 0 var(--gutter) calc(var(--offset) + 8px);
+  padding: 0 var(--gutter) 8px;
 }
 .post {
   scroll-snap-align: start;
-}
-/* Cards alternados em alturas diferentes: o ritmo "sobe e desce" enquanto a faixa corre */
-.post:nth-child(even) {
-  margin-top: var(--offset);
 }
 .posts-viewport[data-loop] {
   overflow: hidden;
@@ -1394,6 +1387,41 @@ p {
 }
 .posts-viewport[data-dragging] {
   cursor: grabbing;
+}
+
+@media (min-width: 900px) {
+  .posts-viewport {
+    overflow: visible;
+    scroll-snap-type: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .posts {
+    --offset: clamp(40px, 6vw, 96px);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    align-items: start;
+    gap: clamp(14px, 1.6vw, 24px);
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 0 var(--gutter);
+  }
+  /* Colunas pares descem; na 2ª linha as ímpares sobem o mesmo tanto — o espaçamento vertical fica uniforme */
+  .post:nth-child(even) {
+    margin-top: var(--offset);
+  }
+  .post:nth-child(n + 5) {
+    margin-top: calc(var(--offset) * -1);
+  }
+  .post:nth-child(n + 5):nth-child(even) {
+    margin-top: 0;
+  }
+  /* O parallax move o link (o <li> fica livre para a animação de entrada) */
+  .posts[data-parallax] .post a {
+    will-change: transform;
+  }
 }
 .post a {
   position: relative;
@@ -1450,11 +1478,6 @@ p {
   }
 }
 
-@media (min-width: 900px) {
-  .posts {
-    --card: clamp(260px, 22vw, 340px);
-  }
-}
 
 /* =====================================================================
    CONTATO
