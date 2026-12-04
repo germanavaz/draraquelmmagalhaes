@@ -2,472 +2,541 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Dra. Raquel Magalhães - Advogada Empresarial no Rio de Janeiro
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dra. Raquel Magalhães — Advogada Empresarial no Rio de Janeiro</title>
     <meta
       name="description"
-      content="Advogada Dra. Raquel Magalhães especialista em Direito Empresarial oferece orientação jurídica personalizada para empresas."
+      content="Dra. Raquel Magalhães, advogada especialista em Direito Empresarial no Rio de Janeiro. Assessoria jurídica estratégica e segura em Direito Empresarial, Contratual, Civil e do Trabalho."
     />
+    <meta name="theme-color" content="#12173f" />
+    <meta name="color-scheme" content="light" />
 
-    <!-- Fontes: Poppins (títulos) + Inter (textos) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Dra. Raquel Magalhães — Advogada Empresarial" />
+    <meta
+      property="og:description"
+      content="Protejo seu negócio e ajudo a impulsionar seu crescimento com uma assessoria jurídica estratégica e segura."
+    />
+    <meta property="og:image" content="assets/img/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/img/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="assets/img/hero-statue.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/css/main.css" />
 
-    <!-- Favicon: troque pelo arquivo real dentro de assets/img -->
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
 
-    <link rel="stylesheet" href="css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Dra. Raquel Magalhães — Advogada Empresarial",
+        "description": "Assessoria jurídica estratégica em Direito Empresarial, Contratual, Civil e do Trabalho.",
+        "email": "mailto:raquelmagalhaes@yahoo.com.br",
+        "areaServed": "Rio de Janeiro, RJ",
+        "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR" },
+        "founder": { "@type": "Person", "name": "Raquel Magalhães", "jobTitle": "Advogada Empresarial" },
+        "sameAs": ["https://www.instagram.com/dra.raquelmmagalhaes/"]
+      }
+    </script>
   </head>
+
   <body>
-    <!-- ==================== TOPBAR ==================== -->
-    <div class="topbar">
-      <div class="container topbar__inner">
-        <a class="topbar__email" href="mailto:raquelmagalhaes@yahoo.com.br">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M3 6.5C3 5.67 3.67 5 4.5 5h15c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <path
-              d="m4 6.5 8 6.5 8-6.5"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          raquelmagalhaes@yahoo.com.br
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ============ NAVEGAÇÃO ============ -->
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a class="nav__brand" href="#topo" aria-label="Raquel Magalhães — início">
+          <img src="assets/img/logo-white.webp" alt="Raquel Magalhães — Advogada Empresarial" width="640" height="184" />
         </a>
-        <a
-          class="topbar__social"
-          href="https://www.instagram.com/dra.raquelmmagalhaes/"
-          target="_blank"
-          rel="noopener"
-          aria-label="Instagram"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect
-              x="3"
-              y="3"
-              width="18"
-              height="18"
-              rx="5"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <circle
-              cx="12"
-              cy="12"
-              r="4"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
-          </svg>
+
+        <nav class="nav__links" aria-label="Seções">
+          <a href="#atuacao">Atuação</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <a class="btn btn--green btn--sm" href="#contato">
+          <span>Agendar conversa</span>
+          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
-      </div>
-    </div>
-
-    <!-- ==================== HERO ==================== -->
-    <header class="hero" id="topo">
-      <!-- Imagem de fundo: substitua o arquivo em assets/img/hero-bg.jpg -->
-      <img
-        class="hero__bg"
-        src="assets/img/hero-bg.jpg"
-        alt=""
-        aria-hidden="true"
-      />
-      <div class="hero__overlay"></div>
-
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <div class="hero__brand">
-            <!-- Logo: substitua pelo arquivo em assets/img/logo.png -->
-            <img
-              class="hero__logo"
-              src="assets/img/logo.png"
-              alt="Raquel Magalhães - Advogada Empresarial"
-            />
-          </div>
-
-          <h1 class="hero__title">
-            Protejo seu negócio e ajudo a impulsionar seu crescimento com uma
-            assessoria jurídica estratégica e segura
-          </h1>
-
-          <a href="mailto:raquelmagalhaes@yahoo.com.br" class="btn btn--green"
-            >Entre em contato</a
-          >
-        </div>
-
-        <form class="hero__form" id="contact-form" novalidate>
-          <!-- Web3Forms: pegue sua chave em https://web3forms.com e cole aqui -->
-          <input
-            type="hidden"
-            name="access_key"
-            value="df9b62f3-83b7-43a0-a875-40a33d5b5895"
-          />
-          <input
-            type="hidden"
-            name="subject"
-            value="Novo contato pelo site - Raquel Magalhães Advocacia"
-          />
-          <input type="hidden" name="from_name" value="Site Raquel Magalhães" />
-          <!-- Campo anti-spam (honeypot): fica invisível para pessoas, só bots preenchem -->
-          <input
-            type="checkbox"
-            name="botcheck"
-            class="hero__honeypot"
-            tabindex="-1"
-            autocomplete="off"
-          />
-
-          <label class="field">
-            <span>Nome</span>
-            <input
-              type="text"
-              name="nome"
-              id="nome"
-              placeholder="Nome"
-              required
-            />
-          </label>
-
-          <div class="field-row">
-            <label class="field">
-              <span>E-mail</span>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="E-mail"
-                required
-              />
-            </label>
-            <label class="field">
-              <span>WhatsApp</span>
-              <input
-                type="tel"
-                name="whatsapp"
-                id="whatsapp"
-                placeholder="WhatsApp"
-                required
-              />
-            </label>
-          </div>
-
-          <label class="field">
-            <span>Mensagem</span>
-            <textarea
-              name="mensagem"
-              id="mensagem"
-              placeholder="Mensagem"
-              rows="4"
-              required
-            ></textarea>
-          </label>
-
-          <!-- Envio real via Web3Forms, feito em js/script.js -->
-          <button type="submit" class="btn btn--navy btn--block">Enviar</button>
-          <p
-            class="field-feedback"
-            id="form-feedback"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </form>
       </div>
     </header>
 
-    <!-- ==================== ÁREAS DE ATUAÇÃO ==================== -->
-    <section class="areas container" id="areas">
-      <div class="areas__intro">
-        <h2 class="section-title">Áreas de atuação</h2>
-        <p>
-          Compreendo que o universo do Direito Empresarial é vasto e dinâmico,
-          repleto de desafios únicos. Estou pronta para oferecer orientação
-          jurídica especializada em diversas áreas, visando proteger e
-          fortalecer os interesses de sua empresa.
-        </p>
-
-        <!-- Ícone da balança: substitua pelo arquivo em assets/img/icone-balanca.png (pode manter o SVG abaixo se preferir não usar imagem) -->
-      </div>
-
-      <div class="areas__grid">
-        <article class="area-card">
-          <h3>Direito Empresarial</h3>
-          <p>
-            Nossa consultoria jurídica possui o objetivo de orientar as empresas
-            a minimizar os riscos propondo soluções e procedimentos para
-            melhorar a gestão de sua empresa, tanto no consultivo quanto no
-            contencioso, no sentido de auxiliar as dinâmicas existentes no mundo
-            empresarial.
-          </p>
-        </article>
-        <article class="area-card">
-          <h3>Direito Contratual</h3>
-          <p>
-            Fornecemos a melhor assessoria para seus negócios, analisado e
-            gerindo os riscos existentes nas relações contratuais.
-          </p>
-        </article>
-        <article class="area-card">
-          <h3>Direito Civil</h3>
-          <p>
-            Oferecemos nossa experiência para auxiliar as empresas no ramo do
-            direito mais amplo, assessorando os negócios jurídicos no intuito de
-            diminuir os riscos.
-          </p>
-        </article>
-        <article class="area-card">
-          <h3>Direito do Trabalho</h3>
-          <p>
-            Auxiliamos as empresas a melhorarem suas relações de trabalho
-            através de um conjunto de princípios e normas jurídicas, de forma a
-            amenizar os litígios existentes.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== DEPOIMENTOS ==================== -->
-    <section class="depoimentos" id="depoimentos">
-      <div class="container">
-        <h2 class="section-title">Depoimentos</h2>
-      </div>
-
-      <div class="marquee" id="depoimentos-marquee">
-        <div class="marquee__track" id="depoimentos-track">
-          <article class="testimonial-card">
-            <h3>Jorge Zamorano</h3>
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <p>
-              Maravilhosa! Tive problemas com o plano de saúde do meu filho, a
-              empresa simplesmente decidiu cancelar o plano dele no meio do
-              tratamento. A Raquel me deu um suporte incrível, sempre super
-              atenciosa, me esclarecendo tudo! E o melhor, ela conseguiu
-              resolver meu problema e o plano já está ativo novamente! Super
-              indico!!!
+    <main id="conteudo">
+      <!-- ============ HERO ============ -->
+      <section class="hero grain" id="topo" aria-labelledby="hero-title">
+        <div class="hero__grid container">
+          <div class="hero__text">
+            <p class="eyebrow hero__eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              Advogada Empresarial — Rio de Janeiro
             </p>
-          </article>
 
-          <article class="testimonial-card">
-            <h3>Cecilia Macieira</h3>
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <p>Excelente atendimento e resultados!</p>
-          </article>
+            <h1 class="hero__title" id="hero-title">
+              <span class="w" style="--d: 120ms"><span>Protejo</span></span>
+              <span class="w" style="--d: 180ms"><span>seu</span></span>
+              <span class="w" style="--d: 235ms"><span>negócio</span></span>
+              <span class="w" style="--d: 285ms"><span>e</span></span>
+              <span class="w" style="--d: 330ms"><span>ajudo</span></span>
+              <span class="w" style="--d: 370ms"><span>a</span></span>
+              <span class="w" style="--d: 405ms"><span>impulsionar</span></span>
+              <span class="w" style="--d: 435ms"><span>seu</span></span>
+              <span class="w" style="--d: 460ms"><span class="accent">crescimento.</span></span>
+            </h1>
 
-          <article class="testimonial-card">
-            <h3>Fatima Menezes</h3>
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <p>
-              Tive experiências muito boas com essa profissional, alguns anos
-              atrás sofri um golpe na internet que me causou um prejuízo muito
-              grande junto a uma instituição financeira, recorri aos seus
-              serviços e ela foi excelente, ganhei a causa, e tive um
-              acompanhamento maravilhoso. Parabéns!
+            <p class="hero__lead">
+              Assessoria jurídica estratégica e segura para empresas que precisam decidir com
+              confiança — no consultivo e no contencioso.
             </p>
-          </article>
 
-          <!-- Card extra pronto para o próximo depoimento -->
-          <article class="testimonial-card">
-            <h3>Fernanda Menezes</h3>
-            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
-            <p>
-              Obrigada pelo excelente serviço e dedicação como minha Advogada
-              Empresarial. Sua expertise e profissionalismo foram essenciais
-              para o sucesso do meu negócio.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
+            <div class="hero__actions">
+              <a class="btn btn--green" href="#contato">
+                <span>Agendar uma conversa</span>
+                <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </a>
+              <a class="link-underline" href="#atuacao">Conheça as áreas de atuação</a>
+            </div>
+          </div>
 
-    <!-- ==================== SOBRE MIM ==================== -->
-    <section class="sobre container" id="sobre">
-      <div class="sobre__text">
-        <h2 class="section-title">Sobre mim</h2>
-        <h3 class="sobre__subtitle">
-          Dra. Raquel Magalhães - Advogada Direito Empresarial
-        </h3>
-        <p>
-          Bacharel em Direito, Advogada especializada em Direito Empresarial,
-          Pós-Graduada em Direito Empresarial, Direito Civil e Novo Processo
-          Civil, possui mais de 14 anos de prática no mercado.
-        </p>
-        <p>
-          Especializada em Gestão Empresarial, auxiliou grandes empresas diante
-          do momento atual no país. Criadora da Magalhães Consultoria e Gestão,
-          montou uma estrutura para auxiliar tanto pessoas jurídicas como
-          pessoas físicas. Esta estrutura conta com uma equipe de profissionais
-          dedicados à exponencialização do potencial de cada cliente.
-        </p>
-        <a href="mailto:raquelmagalhaes@yahoo.com.br" class="btn btn--green"
-          >Entre em contato</a
-        >
-      </div>
-
-      <div class="sobre__photo">
-        <div class="sobre__ring"></div>
-        <!-- Foto: substitua pelo arquivo em assets/img/sobre-mim.jpg -->
-        <img
-          src="assets/img/sobre-mim.png"
-          alt="Dra. Raquel Magalhães, advogada especialista em Direito Empresarial"
-        />
-      </div>
-    </section>
-
-    <!-- ==================== REDES SOCIAIS ==================== -->
-    <section class="social" id="social">
-      <div class="container">
-        <h2 class="section-title">Me siga nas redes sociais</h2>
-
-        <div class="social__profile">
-          <!-- Foto de perfil: substitua pelo arquivo em assets/img/perfil-instagram.jpg -->
-          <img
-            src="assets/img/perfil-instagram.png"
-            alt=""
-            class="social__avatar"
-          />
-          <a
-            href="https://www.instagram.com/dra.raquelmmagalhaes/"
-            target="_blank"
-            rel="noopener"
-            >dra.raquelmmagalhaes</a
-          >
+          <figure class="hero__figure">
+            <div class="hero__frame">
+              <img
+                src="assets/img/hero-statue.webp"
+                alt="Estátua da Justiça segurando uma espada e a tábua da lei"
+                width="1920"
+                height="1280"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption><span>Fig. 01</span> Tabula Legis</figcaption>
+          </figure>
         </div>
 
-        <!-- Grade de posts: hoje estática. Depois dá para ligar na API do Instagram para atualizar sozinha -->
-        <div class="social__grid">
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/DQEsyonCK0T/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-1.png" alt="Post do Instagram 1" />
-          </a>
-          <a
-            class="social__post social__post--reel"
-            href="https://www.instagram.com/p/DO8kOATCO_7/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-2.png" alt="Post do Instagram 2" />
-            <span class="social__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7-11-7Z" />
-              </svg>
-            </span>
-          </a>
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/DPBq_yjiLlU/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-3.png" alt="Post do Instagram 3" />
-          </a>
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/Ddi-P5Yooii/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-4.png" alt="Post do Instagram 4" />
-          </a>
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/Ddl4e3PCL2s/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-5.png" alt="Post do Instagram 5" />
-          </a>
-          <a
-            class="social__post social__post--reel"
-            href="https://www.instagram.com/p/Dc4IvjGIAt_/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-6.png" alt="Post do Instagram 6" />
-            
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7-11-7Z" />
-              </svg>
-            </span>
-          </a>
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/DdT8AKrCNDE/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-7.png" alt="Post do Instagram 7" />
-          </a>
-          <a
-            class="social__post"
-            href="https://www.instagram.com/p/DdG8qURsoDi/"
-            target="_blank"
-            rel="noopener"
-          >
-            <img src="assets/img/instagram-8.png" alt="Post do Instagram 8" />
-            <span class="social__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7-11-7Z" />
-              </svg>
-            </span>
-          </a>
+        <dl class="hero__meta container">
+          <div>
+            <dt>Experiência</dt>
+            <dd>14+ anos de prática</dd>
+          </div>
+          <div>
+            <dt>Atuação</dt>
+            <dd>Consultivo e contencioso</dd>
+          </div>
+          <div>
+            <dt>Atendimento</dt>
+            <dd>Empresas e pessoas físicas</dd>
+          </div>
+          <div>
+            <dt>Base</dt>
+            <dd>Rio de Janeiro, RJ</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ============ MANIFESTO ============ -->
+      <section class="manifesto" aria-label="Abordagem">
+        <div class="container manifesto__inner">
+          <p class="eyebrow eyebrow--dark" data-reveal><span class="num">(01)</span> Abordagem</p>
+          <p class="manifesto__text" data-words>
+            Compreendo que o universo do Direito Empresarial é vasto e dinâmico, repleto de desafios
+            únicos. Estou pronta para oferecer orientação jurídica especializada, visando proteger e
+            fortalecer os interesses da sua empresa.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ ÁREAS DE ATUAÇÃO ============ -->
+      <section class="areas" id="atuacao" aria-labelledby="areas-title">
+        <div class="container areas__inner">
+          <header class="areas__head">
+            <p class="eyebrow eyebrow--dark" data-reveal><span class="num">(02)</span> Áreas de atuação</p>
+            <h2 class="display" id="areas-title" data-reveal style="--d: 80ms">
+              Orientação jurídica para cada frente do seu negócio.
+            </h2>
+            <span class="areas__mono" aria-hidden="true"></span>
+          </header>
+
+          <ol class="areas__list">
+            <li class="area" data-reveal>
+              <span class="area__num">01</span>
+              <h3 class="area__title">Direito Empresarial</h3>
+              <p class="area__desc">
+                Consultoria jurídica para orientar as empresas a minimizar riscos, propondo soluções e
+                procedimentos que melhoram a gestão — tanto no consultivo quanto no contencioso — e
+                auxiliam as dinâmicas do mundo empresarial.
+              </p>
+              <a class="area__link" href="#contato" data-area="Direito Empresarial">
+                <span class="sr-only">Falar sobre Direito Empresarial</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+              </a>
+            </li>
+            <li class="area" data-reveal>
+              <span class="area__num">02</span>
+              <h3 class="area__title">Direito Contratual</h3>
+              <p class="area__desc">
+                Assessoria para os seus negócios, analisando e gerindo os riscos existentes nas
+                relações contratuais.
+              </p>
+              <a class="area__link" href="#contato" data-area="Direito Contratual">
+                <span class="sr-only">Falar sobre Direito Contratual</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+              </a>
+            </li>
+            <li class="area" data-reveal>
+              <span class="area__num">03</span>
+              <h3 class="area__title">Direito Civil</h3>
+              <p class="area__desc">
+                Experiência para auxiliar as empresas no ramo mais amplo do direito, assessorando os
+                negócios jurídicos com o objetivo de diminuir os riscos.
+              </p>
+              <a class="area__link" href="#contato" data-area="Direito Civil">
+                <span class="sr-only">Falar sobre Direito Civil</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+              </a>
+            </li>
+            <li class="area" data-reveal>
+              <span class="area__num">04</span>
+              <h3 class="area__title">Direito do Trabalho</h3>
+              <p class="area__desc">
+                Apoio às empresas para melhorar suas relações de trabalho por meio de princípios e
+                normas jurídicas, de forma a amenizar os litígios existentes.
+              </p>
+              <a class="area__link" href="#contato" data-area="Direito do Trabalho">
+                <span class="sr-only">Falar sobre Direito do Trabalho</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ SOBRE MIM ============ -->
+      <section class="about" id="sobre" aria-labelledby="about-title">
+        <div class="container about__inner">
+          <figure class="about__figure">
+            <div class="about__frame" data-reveal="clip">
+              <img
+                src="assets/img/raquel.webp"
+                alt="Retrato da Dra. Raquel Magalhães, advogada especialista em Direito Empresarial"
+                width="540"
+                height="527"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>Dra. Raquel Magalhães</span>
+              <span>Fundadora, Magalhães Consultoria e Gestão</span>
+            </figcaption>
+          </figure>
+
+          <div class="about__text">
+            <p class="eyebrow eyebrow--dark" data-reveal><span class="num">(03)</span> Sobre mim</p>
+            <h2 class="display" id="about-title" data-reveal style="--d: 80ms">
+              Raquel Magalhães
+              <span class="display__sub">Advogada — Direito Empresarial</span>
+            </h2>
+
+            <div class="about__body" data-reveal style="--d: 160ms">
+              <p>
+                Bacharel em Direito, advogada especializada em Direito Empresarial, pós-graduada em
+                Direito Empresarial, Direito Civil e Novo Processo Civil, com mais de 14 anos de
+                prática no mercado.
+              </p>
+              <p>
+                Especializada em Gestão Empresarial, auxiliou grandes empresas diante do momento atual
+                do país. Criadora da Magalhães Consultoria e Gestão, montou uma estrutura para atender
+                tanto pessoas jurídicas como pessoas físicas — com uma equipe de profissionais
+                dedicados a desenvolver o potencial de cada cliente.
+              </p>
+            </div>
+
+            <div class="about__facts">
+              <div class="about__stat" data-reveal>
+                <span class="about__stat-num">14<sup>+</sup></span>
+                <span class="about__stat-label">anos de prática<br />no mercado</span>
+              </div>
+              <dl class="about__creds" data-reveal style="--d: 100ms">
+                <div>
+                  <dt>Formação</dt>
+                  <dd>Bacharel em Direito</dd>
+                </div>
+                <div>
+                  <dt>Pós-graduação</dt>
+                  <dd>Direito Empresarial, Direito Civil e Novo Processo Civil</dd>
+                </div>
+                <div>
+                  <dt>Especialização</dt>
+                  <dd>Gestão Empresarial</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEPOIMENTOS ============ -->
+      <section class="quotes grain" id="depoimentos" aria-labelledby="quotes-title">
+        <div class="container quotes__inner">
+          <div class="quotes__head">
+            <p class="eyebrow" data-reveal><span class="num">(04)</span> Depoimentos</p>
+            <h2 class="sr-only" id="quotes-title">Depoimentos de clientes</h2>
+            <div class="quotes__rating" data-reveal style="--d: 80ms">
+              <span class="stars" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L1.4 7.7l6-.7z" /></svg>
+                <svg viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L1.4 7.7l6-.7z" /></svg>
+                <svg viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L1.4 7.7l6-.7z" /></svg>
+                <svg viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L1.4 7.7l6-.7z" /></svg>
+                <svg viewBox="0 0 20 20"><path d="m10 1.5 2.6 5.5 6 .7-4.4 4.1 1.1 6-5.3-3-5.3 3 1.1-6L1.4 7.7l6-.7z" /></svg>
+              </span>
+              <span>Avaliação 5 de 5 dos clientes</span>
+            </div>
+          </div>
+
+          <div class="quotes__stage" data-quotes aria-roledescription="carrossel" aria-label="Depoimentos" data-reveal style="--d: 120ms">
+            <figure class="quote is-active" aria-roledescription="slide" aria-label="1 de 4">
+              <blockquote>
+                <p>
+                  Maravilhosa! Tive problemas com o plano de saúde do meu filho — a empresa
+                  simplesmente decidiu cancelar o plano no meio do tratamento. A Raquel me deu um
+                  suporte incrível, sempre super atenciosa, me esclarecendo tudo. E o melhor: ela
+                  conseguiu resolver meu problema e o plano já está ativo novamente!
+                </p>
+              </blockquote>
+              <figcaption>Jorge Zamorano</figcaption>
+            </figure>
+            <figure class="quote" aria-roledescription="slide" aria-label="2 de 4">
+              <blockquote>
+                <p>Excelente atendimento e resultados!</p>
+              </blockquote>
+              <figcaption>Cecília Macieira</figcaption>
+            </figure>
+            <figure class="quote" aria-roledescription="slide" aria-label="3 de 4">
+              <blockquote>
+                <p>
+                  Alguns anos atrás sofri um golpe na internet que me causou um prejuízo muito grande
+                  junto a uma instituição financeira. Recorri aos seus serviços e ela foi excelente:
+                  ganhei a causa e tive um acompanhamento maravilhoso. Parabéns!
+                </p>
+              </blockquote>
+              <figcaption>Fátima Menezes</figcaption>
+            </figure>
+            <figure class="quote" aria-roledescription="slide" aria-label="4 de 4">
+              <blockquote>
+                <p>
+                  Obrigada pelo excelente serviço e dedicação como minha advogada empresarial. Sua
+                  expertise e profissionalismo foram essenciais para o sucesso do meu negócio.
+                </p>
+              </blockquote>
+              <figcaption>Fernanda Menezes</figcaption>
+            </figure>
+          </div>
+
+          <div class="quotes__controls" data-reveal style="--d: 160ms">
+            <div class="quotes__count" aria-hidden="true">
+              <span data-quotes-current>01</span>
+              <span class="quotes__bar"><span data-quotes-progress></span></span>
+              <span>04</span>
+            </div>
+            <div class="quotes__buttons">
+              <button class="icon-btn" type="button" data-quotes-prev aria-label="Depoimento anterior">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg>
+              </button>
+              <button class="icon-btn" type="button" data-quotes-next aria-label="Próximo depoimento">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INSTAGRAM ============ -->
+      <section class="social" id="instagram" aria-labelledby="social-title">
+        <div class="container">
+          <header class="social__head">
+            <div>
+              <p class="eyebrow eyebrow--dark" data-reveal><span class="num">(05)</span> Instagram</p>
+              <h2 class="display" id="social-title" data-reveal style="--d: 80ms">Me siga nas redes sociais</h2>
+            </div>
+            <a
+              class="profile-chip"
+              href="https://www.instagram.com/dra.raquelmmagalhaes/"
+              target="_blank"
+              rel="noopener"
+              data-reveal
+              style="--d: 140ms"
+            >
+              <img src="assets/img/perfil.webp" alt="" width="160" height="160" loading="lazy" />
+              <span>
+                <strong>@dra.raquelmmagalhaes</strong>
+                <span>Negócios &amp; contratos</span>
+              </span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
+            </a>
+          </header>
         </div>
 
-        <a
-          href="https://www.instagram.com/dra.raquelmmagalhaes/"
-          target="_blank"
-          rel="noopener"
-          class="btn btn--navy"
-        >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect
-              x="3"
-              y="3"
-              width="18"
-              height="18"
-              rx="5"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <circle
-              cx="12"
-              cy="12"
-              r="4"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
-          </svg>
-          Siga no Instagram
-        </a>
-      </div>
-    </section>
+        <ul class="posts container" role="list">
+          <li class="post" data-reveal style="--d: 0ms">
+            <a href="https://www.instagram.com/p/DQEsyonCK0T/" target="_blank" rel="noopener">
+              <img src="assets/img/post-1.webp" alt="Post: Reforma Tributária 2025 — o que muda para empresas brasileiras" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post post--reel" data-reveal style="--d: 70ms">
+            <a href="https://www.instagram.com/p/DO8kOATCO_7/" target="_blank" rel="noopener">
+              <img src="assets/img/post-2.webp" alt="Reels: negociações empresariais sem respaldo jurídico são como andar na corda bamba" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post" data-reveal style="--d: 130ms">
+            <a href="https://www.instagram.com/p/DPBq_yjiLlU/" target="_blank" rel="noopener">
+              <img src="assets/img/post-3.webp" alt="Post: não deixe a sorte decidir o futuro da sua empresa" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post" data-reveal style="--d: 180ms">
+            <a href="https://www.instagram.com/p/Ddi-P5Yooii/" target="_blank" rel="noopener">
+              <img src="assets/img/post-4.webp" alt="Post: sua empresa tem apólice contra ataques cibernéticos?" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post" data-reveal style="--d: 0ms">
+            <a href="https://www.instagram.com/p/Ddl4e3PCL2s/" target="_blank" rel="noopener">
+              <img src="assets/img/post-5.webp" alt="Post: quer atrair um fundo de investimento ou um sócio estratégico?" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post post--reel" data-reveal style="--d: 70ms">
+            <a href="https://www.instagram.com/p/Dc4IvjGIAt_/" target="_blank" rel="noopener">
+              <img src="assets/img/post-6.webp" alt="Reels: contrato de gaveta em 2026, a maior falência jurídica que uma empresa pode aceitar" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post" data-reveal style="--d: 130ms">
+            <a href="https://www.instagram.com/p/DdT8AKrCNDE/" target="_blank" rel="noopener">
+              <img src="assets/img/post-7.webp" alt="Post: o código e o algoritmo da sua empresa realmente pertencem a você?" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+          <li class="post post--reel" data-reveal style="--d: 180ms">
+            <a href="https://www.instagram.com/p/DdG8qURsoDi/" target="_blank" rel="noopener">
+              <img src="assets/img/post-8.webp" alt="Reels: se o seu funcionário usa inteligência artificial para criar um projeto, de quem é a autoria?" width="560" height="700" loading="lazy" />
+            </a>
+          </li>
+        </ul>
+      </section>
 
-    <!-- ==================== RODAPÉ / CTA FINAL ==================== -->
+      <!-- ============ CONTATO ============ -->
+      <section class="contact grain" id="contato" aria-labelledby="contact-title">
+        <div class="container contact__inner">
+          <div class="contact__intro">
+            <p class="eyebrow" data-reveal><span class="num">(06)</span> Contato</p>
+            <h2 class="contact__title" id="contact-title" data-reveal style="--d: 80ms">
+              Precisa de <span class="accent">ajuda?</span>
+            </h2>
+            <p class="contact__lead" data-reveal style="--d: 140ms">
+              Marque uma reunião comigo. Conte brevemente o seu caso e retorno com os próximos passos.
+            </p>
+
+            <ul class="contact__channels" role="list" data-reveal style="--d: 200ms">
+              <li>
+                <span class="contact__label">E-mail</span>
+                <a class="link-underline" href="mailto:raquelmagalhaes@yahoo.com.br">raquelmagalhaes@yahoo.com.br</a>
+              </li>
+              <li>
+                <span class="contact__label">Instagram</span>
+                <a class="link-underline" href="https://www.instagram.com/dra.raquelmmagalhaes/" target="_blank" rel="noopener">@dra.raquelmmagalhaes</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form" id="contact-form" novalidate data-reveal style="--d: 120ms">
+            <!-- Web3Forms: chave pública de envio (https://web3forms.com) -->
+            <input type="hidden" name="access_key" value="df9b62f3-83b7-43a0-a875-40a33d5b5895" />
+            <input type="hidden" name="subject" value="Novo contato pelo site — Raquel Magalhães Advocacia" />
+            <input type="hidden" name="from_name" value="Site Raquel Magalhães" />
+            <!-- Honeypot anti-spam: invisível para pessoas -->
+            <input type="checkbox" name="botcheck" class="form__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field">
+              <input type="text" name="nome" id="nome" placeholder=" " autocomplete="name" required />
+              <label for="nome">Nome</label>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <input type="email" name="email" id="email" placeholder=" " autocomplete="email" required />
+                <label for="email">E-mail</label>
+              </div>
+              <div class="field">
+                <input type="tel" name="whatsapp" id="whatsapp" placeholder=" " autocomplete="tel" inputmode="tel" required />
+                <label for="whatsapp">WhatsApp</label>
+              </div>
+            </div>
+
+            <div class="field field--select">
+              <select name="area" id="area">
+                <option value="Não informado">Selecione, se souber</option>
+                <option>Direito Empresarial</option>
+                <option>Direito Contratual</option>
+                <option>Direito Civil</option>
+                <option>Direito do Trabalho</option>
+                <option>Outro assunto</option>
+              </select>
+              <label for="area">Área de interesse</label>
+              <svg class="field__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </div>
+
+            <div class="field">
+              <textarea name="mensagem" id="mensagem" placeholder=" " rows="4" required></textarea>
+              <label for="mensagem">Mensagem</label>
+            </div>
+
+            <div class="form__footer">
+              <button class="btn btn--green btn--submit" type="submit" data-state="idle">
+                <span class="btn__label" data-label-idle>Enviar mensagem</span>
+                <span class="btn__label" data-label-loading aria-hidden="true">
+                  <span class="spinner" aria-hidden="true"></span> Enviando
+                </span>
+                <span class="btn__label" data-label-success aria-hidden="true">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5" /></svg> Mensagem enviada
+                </span>
+              </button>
+              <p class="form__feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
     <footer class="footer">
-      <div class="container">
-        <h2 class="footer__title">Precisa de ajuda?</h2>
-        <p>Marque uma reunião comigo.</p>
-        <a href="mailto:raquelmagalhaes@yahoo.com.br" class="btn btn--green"
-          >Entre em contato</a
-        >
+      <div class="container footer__inner">
+        <img class="footer__logo" src="assets/img/logo-white.webp" alt="Raquel Magalhães — Advogada Empresarial" width="640" height="184" loading="lazy" />
+        <nav class="footer__links" aria-label="Rodapé">
+          <a href="#atuacao">Atuação</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+          <a href="https://www.instagram.com/dra.raquelmmagalhaes/" target="_blank" rel="noopener">Instagram</a>
+        </nav>
+        <div class="footer__bottom">
+          <p>© <span data-year>2026</span> Raquel Magalhães — Advogada Empresarial · Rio de Janeiro, RJ</p>
+          <a class="footer__top" href="#topo">
+            Voltar ao topo
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" /></svg>
+          </a>
+        </div>
       </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="assets/js/main.js" defer></script>
   </body>
 </html>
