@@ -477,17 +477,70 @@ p {
   flex-direction: column;
   min-height: 100svh;
   padding-top: calc(var(--nav-h) + clamp(32px, 6vw, 72px));
-  background:
-    radial-gradient(120% 80% at 90% 0%, rgb(42 52 128 / 0.55), transparent 60%),
-    var(--navy-deep);
+  background: var(--navy-deep);
   color: var(--white);
   overflow: clip;
 }
 .hero__grid {
   flex: 1;
   display: grid;
-  gap: clamp(40px, 6vw, 96px);
   align-items: end;
+}
+
+/* Estátua como fundo inteiro do hero, em duotone navy */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+.hero__bg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 30%;
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.85;
+  transform-origin: 60% 35%;
+}
+/* Tinta navy por cima da foto (modo "color" mantém a luz e troca o tom) */
+.hero__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--navy);
+  mix-blend-mode: color;
+}
+/* Escurece o lado do texto e a base, para leitura confortável */
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgb(18 23 63 / 0.94) 0%, rgb(18 23 63 / 0.78) 38%, rgb(18 23 63 / 0.25) 72%, rgb(18 23 63 / 0.15) 100%),
+    linear-gradient(0deg, rgb(18 23 63 / 0.95) 0%, rgb(18 23 63 / 0) 38%),
+    linear-gradient(180deg, rgb(18 23 63 / 0.6) 0%, rgb(18 23 63 / 0) 22%);
+}
+/* Desktop: a estátua desliza para a direita, liberando a coluna do texto */
+@media (min-width: 960px) {
+  .hero__bg img {
+    left: 12%;
+    width: 112%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
+  }
+}
+@media (max-width: 959px) {
+  .hero__bg::after {
+    background:
+      linear-gradient(180deg, rgb(18 23 63 / 0.55) 0%, rgb(18 23 63 / 0.76) 45%, rgb(18 23 63 / 0.96) 100%);
+  }
 }
 .hero__eyebrow {
   margin-bottom: clamp(24px, 3vw, 40px);
@@ -529,54 +582,6 @@ p {
   color: rgb(255 255 255 / 0.86);
 }
 
-.hero__figure {
-  position: relative;
-}
-.hero__frame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--navy);
-}
-.hero__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 58% 38%;
-  filter: grayscale(1) contrast(1.08) brightness(1.05);
-  transform-origin: 50% 40%;
-}
-/* Duotone navy: a imagem herda a cor da marca */
-.hero__frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(42 52 128 / 0.15), rgb(18 23 63 / 0.55));
-  mix-blend-mode: multiply;
-}
-.hero__frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--navy);
-  mix-blend-mode: color;
-  opacity: 0.7;
-}
-.hero__figure figcaption {
-  display: flex;
-  gap: 14px;
-  margin-top: 14px;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted-on-dark);
-}
-.hero__figure figcaption span {
-  color: var(--green);
-}
-
 .hero__meta {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -609,12 +614,8 @@ p {
 }
 
 @media (min-width: 960px) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
-  }
-  .hero__frame {
-    aspect-ratio: auto;
-    height: min(64svh, 640px);
+  .hero__text {
+    max-width: 780px;
   }
   .hero__meta {
     grid-template-columns: repeat(4, 1fr);
@@ -637,14 +638,10 @@ p {
   .hero__actions {
     animation: rise 900ms var(--ease-out) 600ms both;
   }
-  .hero__frame {
-    animation: frame-reveal 1400ms var(--ease-in-out) 150ms both;
-  }
-  .hero__frame img {
-    animation: image-settle 2000ms var(--ease-out) 150ms both;
-  }
-  .hero__figure figcaption {
-    animation: fade 700ms ease 1100ms both;
+  .hero__bg img {
+    animation:
+      bg-fade 1600ms ease both,
+      image-settle 2600ms var(--ease-out) both;
   }
   .hero__meta > div::before {
     animation: line-draw 1200ms var(--ease-in-out) both;
@@ -672,7 +669,6 @@ p {
   .hero__title,
   .hero__lead,
   .hero__actions,
-  .hero__figure,
   .hero__meta {
     animation: fade 400ms ease both;
   }
@@ -694,17 +690,14 @@ p {
     opacity: 0;
   }
 }
-@keyframes frame-reveal {
+@keyframes bg-fade {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
+    opacity: 0;
   }
 }
 @keyframes image-settle {
   from {
-    transform: scale(1.18);
+    transform: scale(1.08);
   }
 }
 @keyframes line-draw {
@@ -977,7 +970,6 @@ p {
 .about__inner {
   display: grid;
   gap: clamp(48px, 7vw, 120px);
-  align-items: center;
 }
 .about__figure {
   width: min(100%, 520px);
@@ -1018,6 +1010,7 @@ p {
 }
 .about__facts {
   display: grid;
+  align-items: start;
   gap: 32px;
   margin-top: 16px;
   padding-top: 32px;
@@ -1065,8 +1058,24 @@ p {
 }
 
 @media (min-width: 960px) {
+  /* O texto "se dissolve" na grade: assim a foto começa exatamente na linha do nome */
   .about__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(48px, 7vw, 120px);
+    row-gap: 28px;
+    align-items: start;
+  }
+  .about__text {
+    display: contents;
+  }
+  .about__text > * {
+    grid-column: 2;
+  }
+  .about__figure {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    /* alinhamento óptico: o topo da foto encontra o topo das maiúsculas do nome */
+    margin-top: calc(clamp(2.1rem, 4.6vw, 4.25rem) * 0.16);
   }
   .about__facts {
     grid-template-columns: auto 1fr;
