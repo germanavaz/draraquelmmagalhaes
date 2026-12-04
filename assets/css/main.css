@@ -205,20 +205,39 @@ p {
 .eyebrow--dark {
   color: var(--text-body);
 }
-.eyebrow .num {
-  font-variant-numeric: tabular-nums;
-  color: var(--green);
-}
-.eyebrow--dark .num {
-  color: var(--navy);
-}
 
 .dot {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 4px rgb(69 230 160 / 0.16);
+  box-shadow: 0 0 0 4px rgb(69 230 160 / 0.14);
+}
+/* Pulso discreto: um anel que se expande e some, devagar (só transform + opacity) */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dot::after {
+    animation: dot-pulse 3200ms var(--ease-out) 1200ms infinite;
+  }
+}
+@keyframes dot-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
 }
 
 .display {
@@ -1074,6 +1093,9 @@ p {
   .about__figure {
     grid-column: 1;
     grid-row: 2 / span 3;
+    /* Acompanha a leitura: fica fixa enquanto o texto ao lado rola e para no fim dele */
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
     /* alinhamento óptico: o topo da foto encontra o topo das maiúsculas do nome */
     margin-top: calc(clamp(2.1rem, 4.6vw, 4.25rem) * 0.16);
   }
@@ -1112,19 +1134,19 @@ p {
   }
 }
 .quotes__rating {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
   font-size: 0.85rem;
   color: var(--muted-on-dark);
 }
 .stars {
   display: flex;
-  gap: 3px;
+  gap: 5px;
 }
 .stars svg {
-  width: 14px;
-  height: 14px;
+  width: 22px;
+  height: 22px;
   fill: var(--green);
 }
 
