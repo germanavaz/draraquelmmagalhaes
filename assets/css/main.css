@@ -1714,6 +1714,17 @@ p {
   border-top: 1px solid var(--line-dark);
   font-size: 0.8rem;
 }
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+.footer__credit .link-underline {
+  padding-block: 0;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
 .footer__top {
   display: inline-flex;
   align-items: center;
